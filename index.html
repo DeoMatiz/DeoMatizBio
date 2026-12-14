@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-design="frost">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>yournick</title>
+  <meta name="theme-color" content="#101010" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Персональная визитка: ссылки и музыка." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ga+Maamli&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="winter.css" />
+</head>
+<body>
+  <!-- фоновая графика -->
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ЭКРАН ПРИВЕТСТВИЯ -->
+  <section id="greeting" class="greeting" aria-label="Экран приветствия">
+    <div class="greeting__inner">
+      <div class="greeting__avatar-wrap">
+        <div class="avatar avatar--large" id="heroAvatar">
+          <img class="avatar__img" src="assets/avatar.webp" alt="Аватар" width="512" height="512" />
+        </div>
+      </div>
+
+      <div class="greeting__text">
+        <h1 class="hi" id="greetingHi" aria-label="Привет!"></h1>
+        <p class="hi__nick" id="greetingNick"></p>
+        <button class="btn-next" id="enterBtn" type="button" aria-label="Войти на страницу и включить музыку">
+          <span class="btn-next__label">Дальше</span>
+          <span class="btn-next__arrow" aria-hidden="true">&rarr;</span>
+          <span class="eq eq--mini" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="greeting__hint">Нажмите в любом месте, чтобы включить музыку</p>
+  </section>
+
+  <!-- ОСНОВНАЯ СТРАНИЦА -->
+  <main id="main" class="main" hidden>
+    <article class="card">
+      <div class="card__left">
+        <div class="avatar-holder" id="profileAvatarHolder"></div>
+      </div>
+      <div class="card__right">
+        <h1 class="nick" id="nickHeading" tabindex="-1"></h1>
+        <div class="bio-row">
+          <p class="bio" id="bio"></p>
+        </div>
+        <nav class="links" id="links" aria-label="Социальные сети"></nav>
+      </div>
+    </article>
+
+    <!-- ПЛЕЕР -->
+    <section class="player glass" aria-label="Музыкальный плеер">
+      <div class="player__top">
+        <div class="player__vinyl" id="vinyl">
+          <span class="vinyl__rings" id="vinylRings" aria-hidden="true"></span>
+          <span class="vinyl__glow" aria-hidden="true"></span>
+          <span class="vinyl__beat" id="vinylBeat" aria-hidden="true"></span>
+          <img class="player__cover" id="coverImg" src="assets/cover.png" alt="Обложка трека" width="60" height="60" />
+        </div>
+        <div class="player__meta">
+          <p class="player__title" id="trackTitle"></p>
+          <p class="player__status">
+            <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="statusText">Пауза</span>
+          </p>
+        </div>
+        <div class="player__controls">
+          <button class="icon-btn" id="muteBtn" type="button" aria-label="Выключить звук" aria-pressed="false"></button>
+          <button class="icon-btn icon-btn--play" id="playBtn" type="button" aria-label="Воспроизвести"></button>
+        </div>
+      </div>
+
+      <!-- СИНХРОННЫЙ ТЕКСТ -->
+      <div class="lyrics" id="lyrics" aria-live="off" aria-hidden="false"></div>
+
+      <!-- ТАЙМЛАЙН -->
+      <div class="timeline">
+        <span class="time" id="curTime">0:00</span>
+        <div class="track" id="track" role="slider" tabindex="0"
+             aria-label="Перемотка трека" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="track__fill" id="trackFill"></div>
+          <div class="track__thumb" id="trackThumb" aria-hidden="true"></div>
+          <div class="track__tip" id="trackTip" aria-hidden="true">0:00</div>
+        </div>
+        <span class="time" id="durTime">0:00</span>
+      </div>
+
+      <!-- ГРОМКОСТЬ -->
+      <div class="volume">
+        <button class="vol-ico" id="volIco" type="button" tabindex="-1" aria-hidden="true"></button>
+        <input class="range" id="volume" type="range" min="0" max="100" value="50"
+               aria-label="Громкость" />
+        <span class="vol-val" id="volVal">50%</span>
+      </div>
+
+      <p class="player__error" id="playerError" hidden>Не удалось воспроизвести трек</p>
+
+      <audio id="audio" src="assets/track.mp3" loop preload="metadata" playsinline></audio>
+    </section>
+
+    <footer class="footer">made with <span class="heart" aria-hidden="true">&hearts;</span></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="beats.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="winter.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ============================================================
+   winter.css — слой эффектов «зима/иней» (data-design="frost")
+   Подключается после style.css.
+   ============================================================ */
+
+/* ---------- холст снега ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;                 /* над фоном body, под зернистостью и контентом */
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;       /* никогда не перехватывает клики */
+}
+
+/* ---------- «иней» поверх интерфейса ---------- */
+[data-design="frost"] {
+  --frost-line: rgba(220, 235, 245, .22);
+  --frost-cool: rgba(190, 220, 240, .10);
+}
+
+/* лёгкий холодный оттенок по краям экрана */
+[data-design="frost"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 58%, var(--frost-cool) 100%);
+  mix-blend-mode: screen;
+}
+
+/* инициальная подсветка ореола становится чуть прохладнее */
+[data-design="frost"] .halo {
+  filter: drop-shadow(0 0 10px rgba(210, 230, 245, .35));
+}
+
+/* лёгкое «заиндевение» краёв карточек */
+[data-design="frost"] .glass,
+[data-design="frost"] .card {
+  box-shadow:
+    inset 0 0 0 1px var(--frost-line),
+    0 24px 60px rgba(0, 0, 0, .45);
+}
+
+/* ---------- без анимации при reduced-motion: снег просто статичен ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .snow { opacity: .55; }
+}
+
+/* ---------- на слабых устройствах прячем самый тяжёлый слой ---------- */
+@media (max-width: 480px) {
+  .snow { opacity: .85; }
+}
