@@ -28,7 +28,7 @@
   const cfg = (window.CONFIG && window.CONFIG.profile) || {};
 
   const profile = {
-    nick: cleanNick(cfg.nick) || 'yournick',
+    nick: cleanNick(cfg.nick) || 'DeoMatiz',
     bio: String(cfg.bio == null ? '' : cfg.bio).trim() || '✦',
     telegram: httpsOnly(cfg.telegram),
     discord: httpsOnly(cfg.discord),
