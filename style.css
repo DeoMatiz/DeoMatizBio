@@ -756,12 +756,15 @@ img { filter: grayscale(1); }
 
 .range {
   flex: 1 1 auto;
-  height: 20px;
+  height: 28px;               /* увеличенная зона попадания для пальца */
   margin: 0;
+  padding: 0;
   background: none;
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
 }
 .range::-webkit-slider-runnable-track {
   height: 3px;
@@ -776,16 +779,16 @@ img { filter: grayscale(1); }
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  margin-top: -5.5px;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 10px rgba(255, 255, 255, .55);
 }
 .range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border: 0;
   border-radius: 50%;
   background: #fff;
@@ -874,6 +877,36 @@ img { filter: grayscale(1); }
   outline: 2px solid #fff;
   outline-offset: 4px;
   border-radius: 6px;
+}
+
+/* ============================================================
+   МОБИЛЬНЫЕ (ТАЧ): убираем «квадратики» подсветки и залипание hover
+   ============================================================ */
+
+/* системная подсветка тапа (серые/синие квадраты поверх ссылок и кнопок) */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, input, label, .link, .icon-btn, .btn-next, .track, .vol-ico {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* быстрые тапы без задержки 300 мс и «двойного зума» */
+button, a, .icon-btn, .btn-next { touch-action: manipulation; }
+
+@media (hover: none) {
+  /* на тач-экранах hover-tooltip над дорожкой выглядел как белый квадрат */
+  .track__tip { display: none !important; }
+
+  /* снимаем «залипание» hover-эффектов после тапа */
+  .link:hover { transform: none; padding-left: 6px; }
+  .link:hover::before { left: -60%; }
+  .link:hover .link__arrow { transform: none; color: rgba(255, 255, 255, .7); }
+  .link:hover .link__ico { transform: none; }
+  .btn-next:hover { transform: none; box-shadow: none; }
+  .btn-next:hover .btn-next__arrow { transform: none; }
+  .icon-btn:hover { background: rgba(255, 255, 255, .04); border-color: var(--line); }
+  .icon-btn--play:hover { background: #fff; }
+  .track:hover .track__thumb { transform: none; }
 }
 
 /* ============================================================

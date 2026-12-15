@@ -268,7 +268,10 @@
 
   setText($('#trackTitle'), profile.trackTitle);
 
-  const state = { volume: 0.5, muted: false, ready: false };
+  const state = { volume: 0.5, muted: false, lastVolume: 0.5, ready: false };
+
+  // Есть ли «настоящий» hover (мышь/трекпад). На тач-экранах подсказку не показываем.
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---- иконки плеера ---- */
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11.14-6.86a1 1 0 0 0 0-1.74L9.5 4.27A1 1 0 0 0 8 5.14z"/></svg>';
@@ -332,13 +335,31 @@
     }
   }
 
-  function setVolume(v, fromSlider) {
-    state.volume = clamp(v, 0, 1);
-    if (state.volume > 0 && state.muted) state.muted = false;
+  /* Единая синхронизация UI громкости.
+     В «беззвучном» ползунок уезжает на 0 и в % показывается 0%,
+     а реальный уровень хранится в state.volume, чтобы вернуть его обратно. */
+  function syncVolumeUI() {
+    const shown = state.muted ? 0 : state.volume;
+    volume.value = String(Math.round(shown * 100));
+    volVal.textContent = Math.round(shown * 100) + '%';
+
+    const silent = state.muted || state.volume === 0;
+    const icon = silent ? SVG_MUTE : SVG_VOL;
+    muteBtn.innerHTML = icon;
+    volIco.innerHTML = icon;
+    muteBtn.setAttribute('aria-pressed', String(state.muted));
+    muteBtn.setAttribute('aria-label', state.muted ? 'Включить звук' : 'Выключить звук');
+  }
+
+  // userDriven = true — пользователь сам тронул ползунок:
+  // это автоматически снимает «беззвучный» и обновляет запомненный уровень.
+  function setVolume(v, userDriven) {
+    v = clamp(v, 0, 1);
+    state.volume = v;
+    if (v > 0) state.lastVolume = v;
+    if (userDriven) state.muted = false;
     applyAudio();
-    if (!fromSlider) volume.value = String(Math.round(state.volume * 100));
-    volVal.textContent = Math.round(state.volume * 100) + '%';
-    volIco.innerHTML = state.muted || state.volume === 0 ? SVG_MUTE : SVG_VOL;
+    syncVolumeUI();
   }
 
   /* громкость 50% при каждом заходе */
@@ -348,13 +369,23 @@
     setVolume(Number(volume.value) / 100, true);
   });
 
+  // на некоторых мобильных браузерах ползунок отдаёт change без input — страхуемся
+  volume.addEventListener('change', function () {
+    setVolume(Number(volume.value) / 100, true);
+  });
+
   muteBtn.addEventListener('click', function () {
-    state.muted = !state.muted;
+    if (state.muted) {
+      // выключаем «беззвучный»: возвращаем уровень, который стоял до него
+      state.muted = false;
+      if (state.volume === 0) state.volume = state.lastVolume || 0.5;
+    } else {
+      // уходим в «беззвучный»: запоминаем текущий уровень
+      if (state.volume > 0) state.lastVolume = state.volume;
+      state.muted = true;
+    }
     applyAudio();
-    muteBtn.innerHTML = state.muted ? SVG_MUTE : SVG_VOL;
-    muteBtn.setAttribute('aria-pressed', String(state.muted));
-    muteBtn.setAttribute('aria-label', state.muted ? 'Включить звук' : 'Выключить звук');
-    volIco.innerHTML = state.muted || state.volume === 0 ? SVG_MUTE : SVG_VOL;
+    syncVolumeUI();
     pop(muteBtn);
   });
 
@@ -414,6 +445,7 @@
     trackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
   function hoverTip(e) {
+    if (!canHover) return; // на тач-экранах подсказка выглядела как «квадратик»
     const ratio = ratioFromEvent(e);
     trackTip.textContent = fmtTime(ratio * (audio.duration || 0));
     const left = ratio * trackEl.getBoundingClientRect().width;
