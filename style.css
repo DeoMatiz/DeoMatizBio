@@ -404,6 +404,7 @@ img { filter: grayscale(1); }
   color: rgba(255, 255, 255, .62);
   min-width: 0;
 }
+.link__status[hidden] { display: none; }
 .link__status .dot {
   width: 9px;
   height: 9px;

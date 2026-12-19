@@ -137,8 +137,10 @@
       a.appendChild(name);
 
       if (label === 'Discord') {
+        // статус показываем только когда пришли реальные данные (без «…»-заглушки)
         const st = document.createElement('span');
         st.className = 'link__status';
+        st.hidden = true;
         const dt = document.createElement('span');
         dt.className = 'dot dot--offline';
         dt.id = 'discordDot';
@@ -147,19 +149,6 @@
         const tx = document.createElement('span');
         tx.className = 'link__status-text';
         tx.id = 'discordSub';
-        tx.textContent = '…';
-        st.appendChild(tx);
-        a.appendChild(st);
-      } else if (label === 'Telegram') {
-        const st = document.createElement('span');
-        st.className = 'link__status';
-        const dt = document.createElement('span');
-        dt.className = 'dot dot--offline';
-        dt.setAttribute('aria-hidden', 'true');
-        st.appendChild(dt);
-        const tx = document.createElement('span');
-        tx.className = 'link__status-text';
-        tx.textContent = 'был(а) недавно';
         st.appendChild(tx);
         a.appendChild(st);
       }
@@ -796,6 +785,8 @@
       const status = d.discord_status || 'offline';
       dot.className = 'dot dot--' + status;
       setText(subEl, LABELS[status] || 'Не в сети');
+      const wrap = dot.closest('.link__status');
+      if (wrap) wrap.hidden = false;
       gotData = true;
     }
 
