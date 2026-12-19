@@ -160,6 +160,17 @@ img { filter: grayscale(1); }
   animation-delay: 620ms;
 }
 
+.hi__role {
+  margin: 10px 0 0;
+  font-size: clamp(12px, 1.3vw, 15px);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .58);
+  animation: fade 1s var(--ease) both;
+  animation-delay: 760ms;
+}
+
 .btn-next {
   margin-top: 10px;
   display: inline-flex;
@@ -859,6 +870,141 @@ img { filter: grayscale(1); }
 .dot--offline { background: #4a4a4a; }
 
 /* ============================================================
+   РАЗДЕЛЫ: ОБО МНЕ И ПРОЕКТЫ
+   ============================================================ */
+.section {
+  padding: clamp(20px, 3vw, 34px);
+  animation: fade .9s var(--ease) both;
+}
+.section.glass { animation-delay: .04s; }
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.section__title {
+  margin: 0 0 14px;
+  font-family: "Unbounded", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: clamp(17px, 2.1vw, 24px);
+  letter-spacing: -.01em;
+}
+.section__head .section__title { margin-bottom: 0; }
+
+.section__more {
+  color: rgba(255, 255, 255, .72);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .3s var(--ease);
+}
+.section__more:hover { color: #fff; }
+
+.about__text {
+  margin: 0 0 18px;
+  max-width: 68ch;
+  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .82);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .78);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 20px;
+  transition: transform .45s var(--ease), border-color .45s var(--ease), background-color .45s var(--ease);
+}
+.project:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+.project__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.project__name {
+  margin: 0;
+  font-family: "Unbounded", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -.01em;
+}
+.project__lang {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+}
+.project__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .76);
+}
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project__tags li {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .07);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .7);
+}
+.project__link {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .55);
+  transition: color .3s var(--ease);
+}
+.project:hover .project__link { color: #fff; }
+
+/* ============================================================
    ФУТЕР
    ============================================================ */
 .footer {
@@ -907,6 +1053,7 @@ button, a, .icon-btn, .btn-next { touch-action: manipulation; }
   .icon-btn:hover { background: rgba(255, 255, 255, .04); border-color: var(--line); }
   .icon-btn--play:hover { background: #fff; }
   .track:hover .track__thumb { transform: none; }
+  .project:hover { transform: none; border-color: var(--glass-border); }
 }
 
 /* ============================================================
@@ -922,6 +1069,9 @@ button, a, .icon-btn, .btn-next { touch-action: manipulation; }
   .greeting__inner { flex-direction: column; text-align: center; }
   .greeting__text { align-items: center; }
   .player__title { font-size: 15px; }
+  .section__head { justify-content: center; text-align: center; }
+  .section.glass { text-align: left; }
+  .projects__grid { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
